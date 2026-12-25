@@ -3,7 +3,7 @@
 This folder is an m2d board: one Markdown note per story, in the m2d
 format. Edit the notes directly; no tool is needed. The board note
 `backlog.md` holds the columns and the `id_prefix`. It is a board, not a
-product: the product is described elsewhere (README.md, the owner's
+project: the project is described elsewhere (README.md, the owner's
 note).
 
 This file is shared. Copy it unchanged from the m2d format repository
@@ -49,10 +49,15 @@ you have checked out. Read it from there after `git fetch`.
 ## Working on a story
 
 - Starting, **before you branch:** `git fetch`, then on `main` set
-  `#story/do`, `@name` and in Implementation Notes which session or agent
-  you are, commit and push. If the push is rejected, fetch and check that
-  nobody else took it. Do not edit a story another session has in
-  `#story/do`, and create stories one at a time.
+  `#story/do`, `@name` and in Implementation Notes `Taken by <session or
+  agent>, <date>`, commit and push. If the push is rejected, `git pull
+  --rebase` (no merge commits on `main`) and check that nobody else took
+  it. Do not edit a story another session has in `#story/do`, and create
+  stories one at a time.
+- A claim with no commit on `main` or its branch for 14 days is stale:
+  ask the person if you can, then take it over on `main` (change `@name`,
+  write `Taken over from <name> by <name>, <date>`) and push. Never take
+  over a claim that is not stale.
 - Done in code but not tried by a person: `#story/review` on `main`, and
   write what to try and where (the branch or merge request).
 - Finished: `#story/done` and a short Final Summary on the work branch,

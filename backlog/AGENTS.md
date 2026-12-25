@@ -37,6 +37,10 @@ repository go in that repository's own AGENTS.md.
 The board's state is on the default branch (`main`), not on the branch
 you have checked out. Read it from there after `git fetch`.
 
+In a repository that works without branches and merge requests, everything
+below that mentions a work branch or a merge happens directly on the default
+branch.
+
 - **On `main`, pushed directly, no merge request:** taking a story,
   creating one, `priority`, moving to `review`, `wait` or back, deleting.
   Commits that touch only this folder: `backlog: take PREFIX-7KQ3`.
